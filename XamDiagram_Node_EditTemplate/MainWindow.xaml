@@ -1,0 +1,64 @@
+﻿<Window
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:XamDiagram_Node_EditTemplate"
+        xmlns:ig="http://schemas.infragistics.com/xaml"
+        x:Class="XamDiagram_Node_EditTemplate.MainWindow"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+
+        <ig:XamDiagram x:Name="diagram"
+                    Width="700"
+                    Height="700" Loaded="diagram_Loaded">
+            <ig:DiagramNode Key="node1"
+                    Content="Start"
+                    Height="100"
+                    Width="150"
+                    Position="200,20">
+                <!--<ig:DiagramNode.EditTemplate>
+                    <DataTemplate>
+                        <StackPanel>
+                            <TextBlock Text="Enter Display Text:" Foreground="WhiteSmoke" />
+                            <TextBox Text="{Binding Content, RelativeSource={RelativeSource AncestorType=ig:DiagramNode}}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ig:DiagramNode.EditTemplate>-->
+
+            </ig:DiagramNode>
+            <ig:DiagramNode Key="node2"
+                    Content="Condition"
+                    Height="100"
+                    Width="150"
+                    ShapeType="Rhombus"
+                    Position="200,200"/>
+            <ig:DiagramNode Key="node3"
+                    Content="End"
+                    Height="100"
+                    Width="150"
+                    ShapeType="Ellipse"
+                    Position="200,380"/>
+            <ig:DiagramConnection Name="conn12"
+                        StartNodeKey="node1"
+                        EndNodeKey="node2"
+                        ConnectionType="Straight"/>
+            <ig:DiagramConnection Name="conn23"
+                        StartNodeKey="node2"
+                        EndNodeKey="node3"
+                        ConnectionType="Straight"
+                        Content="Yes"/>
+            <ig:DiagramConnection Name="conn21"
+                        StartNodeKey="node2"
+                        EndNodeKey="node1"
+                        StartNodeConnectionPointName="Right"
+                        EndNodeConnectionPointName="Top"
+                        Content="No"/>
+            <ig:DiagramConnection Name="connStart"
+                        StartPosition="175,70"
+                        EndPosition="195,70"/>
+        </ig:XamDiagram>
+
+    </Grid>
+</Window>
